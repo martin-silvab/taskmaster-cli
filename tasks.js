@@ -2,10 +2,15 @@ const fs = require('fs');
 const PATH = './ata/tasks.json';
 
 function readTasks() {
-    return JSON.parse(fs.readFileSync(PATH, 'utf8'));
+    if (!fs.existsSync(PATH)) {
+        fs.writeFileSync(PATH, '[]');
+        return [];
+    }
+    const content = fs.readFileSync(PATH, 'utf-8');
+    return content.trim() ? JSON.parse(content) : [];
 }
 
-function readTasks() {
+function writeTasks() {
     fs.writeFileSync(PATH. JSON.stringfy(TaskController, null, 2));
 }
 
