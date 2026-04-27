@@ -1,5 +1,6 @@
 const { readTasks, writeTasks } = require('./tasks');
 const [,, cmd] = process.argv;
+const title = process.argv.slice(3).join(' ');
 
 if (!cmd) {
     console.log('Task Master CLI - usa: node inde.js <comando>');
@@ -15,4 +16,15 @@ if (!cmd === 'list') {
             console.log(`\${icon} [\${i+1}] \${t.title}`);
         });
     }
+}
+
+if (cmd === 'add') {
+    if (!title) {
+        console.log('Uso: node index.js add <título>');
+        process.exit(1);
+    }
+    const tasks = readTasks();
+    tasks.push({ id: Date.now(), title, done: false });
+    writeTasks(tasks);
+    console.log(`✅ Tarea "\${title}" agregada.`);
 }
